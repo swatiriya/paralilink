@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParaliLink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;700&family=Noto+Sans+Gurmukhi:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="blobs"><i></i><i></i></div><canvas id="bg"></canvas>
+<header>
+  <a class="mark" href="#overview">ParaliLink</a>
+  <nav id="nav" hidden><a href="#overview" data-i18n="nav_overview"></a><a href="#listings" id="navList"></a><a href="#buyers" id="navBuyers" data-i18n="nav_nearby"></a><a href="#pickups" data-i18n="nav_pickups"></a></nav>
+  <div class="ctl">
+    <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select>
+    <button id="theme" class="ghost" aria-label="Theme">☀</button>
+    <span id="session" hidden><span id="who"></span><button id="logout" class="ghost" data-i18n="logout"></button></span>
+  </div>
+</header>
+
+<section id="auth" class="auth">
+  <div class="hero"><h1 data-i18n="hero_title"></h1><p data-i18n="hero_sub"></p></div>
+  <form id="authForm" class="glass">
+    <div class="tabs"><button type="button" data-mode="login" class="on" data-i18n="login"></button><button type="button" data-mode="register" data-i18n="register"></button></div>
+    <fieldset id="roleRow" class="crops" hidden><label><input type="radio" name="role" value="farmer" checked><span data-i18n="role_farmer"></span></label><label><input type="radio" name="role" value="buyer"><span data-i18n="role_buyer"></span></label></fieldset>
+    <label id="nameRow" hidden><span data-i18n="name"></span><input name="name" autocomplete="name"></label>
+    <label><span data-i18n="email"></span><input name="email" type="email" required autocomplete="email"></label>
+    <label><span data-i18n="password"></span><input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+    <button class="primary" id="authBtn" data-i18n="login"></button>
+    <p class="hint" id="demoHint" hidden></p>
+  </form>
+</section>
+
+<main id="app" hidden>
+<section id="overview">
+  <h1 id="headline"></h1>
+  <div class="tiles"><div class="glass tile"><b id="tL">0</b><span data-i18n="s_listed"></span></div><div class="glass tile"><b id="tP">0</b><span data-i18n="s_placed"></span></div><div class="glass tile"><b id="tO">0</b><span data-i18n="s_open"></span></div><div class="glass tile"><b id="tC">0</b><span data-i18n="s_co2"></span></div></div>
+  <div class="panels"><div class="glass pad"><h2 data-i18n="by_district"></h2><ul id="districts"></ul></div>
+  <div class="glass pad"><h2 data-i18n="by_crop"></h2><div class="donutbox"><div id="donut"></div><ul id="legend"></ul></div></div></div>
+</section>
+<section id="listings" hidden>
+  <div class="bar2"><input id="q" type="search" data-ph="search"><div class="chips" id="chips"></div><button class="primary" id="bPost" data-i18n="post" hidden></button></div>
+  <div class="glass wrap"><table><thead id="listHead"></thead><tbody id="listRows"></tbody></table></div>
+</section>
+<section id="buyers" hidden><div id="buyerCards" class="cards"></div></section>
+<section id="pickups" hidden>
+  <div class="glass wrap"><table><thead><tr><th data-i18n="farmer"></th><th data-i18n="buyer"></th><th class="n" data-i18n="tonnes"></th><th class="n" data-i18n="distance"></th><th class="n" data-i18n="amount"></th><th data-i18n="pickup_date"></th><th data-i18n="status"></th><th></th></tr></thead><tbody id="pickRows"></tbody></table></div>
+</section>
+</main>
+
+<dialog id="dListing"><form id="listingForm"><h2 data-i18n="post"></h2>
+<label><span data-i18n="crop"></span><select name="crop_type"><option value="paddy" data-i18n="paddy"></option><option value="wheat" data-i18n="wheat"></option><option value="cotton" data-i18n="cotton"></option><option value="sugarcane" data-i18n="sugarcane"></option></select></label>
+<div class="two"><label><span data-i18n="tonnes"></span><input name="quantity_tonnes" type="number" step="0.5" min="0.5" required></label>
+<label><span data-i18n="acreage"></span><input name="acreage" type="number" step="0.1" min="0.1" required></label></div>
+<label><span data-i18n="pickup_date"></span><input name="pickup_date" type="date" required></label>
+<div class="row"><button type="button" class="ghost" data-close data-i18n="cancel"></button><button class="primary" data-i18n="save"></button></div></form></dialog>
+
+<dialog id="dEdit"><form id="editForm"><h2 data-i18n="edit"></h2>
+<label><span data-i18n="tonnes"></span><input name="quantity_tonnes" type="number" step="0.5" min="0.5" required></label>
+<label><span data-i18n="pickup_date"></span><input name="pickup_date" type="date" required></label>
+<div class="row"><button type="button" class="ghost" data-close data-i18n="cancel"></button><button class="primary" data-i18n="save"></button></div></form></dialog>
+
+<dialog id="dRank"><h2 data-i18n="ranked"></h2><ul id="rank"></ul><div class="row"><button class="ghost" data-close data-i18n="cancel"></button></div></dialog>
+
+<dialog id="dpFarmer"><form id="farmerForm"><h2 data-i18n="setup_farmer"></h2>
+<label><span data-i18n="phone"></span><input name="phone" inputmode="numeric" maxlength="10" required></label>
+<div class="two"><label><span data-i18n="village"></span><input name="village" required></label><label><span data-i18n="district"></span><select name="district" class="dsel"></select></label></div>
+<label><span data-i18n="machinery"></span><input name="machinery" placeholder="Baler, Tractor"></label>
+<input type="hidden" name="lat"><input type="hidden" name="lng">
+<button type="button" class="ghost" data-geo data-i18n="use_location"></button>
+<p class="hint" data-i18n="loc_note"></p>
+<div class="row"><button class="primary" data-i18n="save"></button></div></form></dialog>
+
+<dialog id="dpBuyer"><form id="buyerForm"><h2 data-i18n="setup_buyer"></h2>
+<label><span data-i18n="company"></span><input name="company" required></label>
+<div class="two"><label><span data-i18n="type"></span><select name="type"><option value="biogas" data-i18n="biogas"></option><option value="biomass" data-i18n="biomass"></option><option value="brick_kiln" data-i18n="brick_kiln"></option><option value="cardboard" data-i18n="cardboard"></option></select></label>
+<label><span data-i18n="district"></span><select name="district" class="dsel"></select></label></div>
+<div class="two"><label><span data-i18n="required"></span><input name="required_tonnes" type="number" min="1" required></label><label><span data-i18n="radius"></span><input name="max_radius_km" type="number" min="1" max="500" required></label></div>
+<div class="two"><label><span data-i18n="avail_from"></span><input name="available_from" type="date" required></label><label><span data-i18n="avail_to"></span><input name="available_to" type="date" required></label></div>
+<label><span data-i18n="rate"></span><input name="price_per_tonne" type="number" min="0" required></label>
+<fieldset class="crops"><label><input type="checkbox" name="crop" value="paddy" checked><span data-i18n="paddy"></span></label><label><input type="checkbox" name="crop" value="wheat"><span data-i18n="wheat"></span></label><label><input type="checkbox" name="crop" value="cotton"><span data-i18n="cotton"></span></label><label><input type="checkbox" name="crop" value="sugarcane"><span data-i18n="sugarcane"></span></label></fieldset>
+<input type="hidden" name="lat"><input type="hidden" name="lng">
+<button type="button" class="ghost" data-geo data-i18n="use_location"></button>
+<p class="hint" data-i18n="loc_note"></p>
+<div class="row"><button class="primary" data-i18n="save"></button></div></form></dialog>
+<div id="toasts"></div>
+<script src="i18n.js"></script><script src="app.js"></script></body></html>

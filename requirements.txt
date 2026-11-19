@@ -1,0 +1,19 @@
+# ParaliLink runtime dependencies  (Python 3.11+)
+# Install: pip install -r requirements.txt
+
+# Web app
+Flask>=3.0,<4
+Werkzeug>=3.0,<4            # password hashing, HTTP utilities
+Flask-Limiter>=3.5,<5       # login / registration rate limiting
+python-dotenv>=1.0,<2       # loads .env
+
+# Database (bson comes with pymongo)
+pymongo>=4.6,<5
+
+# Machine-learning module (ml/)
+# buyer_model.pkl is tied to the scikit-learn minor version it was trained with:
+# after changing this pin, retrain with: python -m ml.train_model
+scikit-learn~=1.9.1
+pandas>=2.2,<4
+numpy>=1.26,<3
+joblib>=1.3,<2
